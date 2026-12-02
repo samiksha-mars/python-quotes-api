@@ -1,5 +1,7 @@
 import unittest
+from unittest import mock
 
+import app as app_module
 from app import app
 
 
@@ -25,6 +27,12 @@ class QuotesApiTest(unittest.TestCase):
         body = response.get_json()
         self.assertIn("text", body)
         self.assertIn("author", body)
+
+    def test_random_quote_with_no_quotes(self):
+        with mock.patch.object(app_module, "QUOTES", []):
+            response = self.client.get("/api/quotes/random")
+        self.assertEqual(response.status_code, 404)
+        self.assertEqual(response.get_json(), {"error": "No quotes available"})
 
     def test_get_quote_by_id(self):
         response = self.client.get("/api/quotes/1")

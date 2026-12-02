@@ -9,7 +9,7 @@ Quotes are loaded from a local `quotes.json` file.
 |--------|----------------------|-----------------------------------|
 | GET    | `/`                  | Service info and endpoint list    |
 | GET    | `/api/quotes`        | All quotes                        |
-| GET    | `/api/quotes/random` | A single random quote             |
+| GET    | `/api/quotes/random` | A single random quote (404 if there are none) |
 | GET    | `/api/quotes/<id>`   | A specific quote by id (404 if missing) |
 
 ## Setup

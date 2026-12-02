@@ -29,6 +29,8 @@ def all_quotes():
 
 @app.get("/api/quotes/random")
 def random_quote():
+    if not QUOTES:
+        return jsonify({"error": "No quotes available"}), 404
     return jsonify(random.choice(QUOTES))
 
 
